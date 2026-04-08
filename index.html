@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Facultét — Partner Recruiters</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--cream:#F5F0E8;--dark:#1C1208;--brown:#3D2B1F;--accent:#C8A96E;--accent2:#8B5E3C;--white:#FFFFFF}
+body{font-family:'Inter',sans-serif;background:var(--cream);color:var(--dark);line-height:1.6}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(245,240,232,0.96);backdrop-filter:blur(10px);border-bottom:1px solid rgba(61,43,31,0.1);padding:0 5%;display:flex;align-items:center;justify-content:space-between;height:60px}
+.logo{font-size:1.2rem;font-weight:800;color:var(--dark)}
+.logo em{font-style:italic}
+nav a.cta-nav{background:var(--dark);color:#fff;padding:9px 22px;border-radius:100px;font-size:.82rem;font-weight:700;text-decoration:none}
+
+/* HERO */
+.hero{min-height:100vh;display:flex;align-items:center;justify-content:center;text-align:center;padding:90px 5% 60px;background:linear-gradient(155deg,var(--cream) 0%,#EDE5D4 100%)}
+.badge{display:inline-block;background:var(--dark);color:var(--accent);padding:5px 16px;border-radius:100px;font-size:.72rem;font-weight:700;letter-spacing:1px;text-transform:uppercase;margin-bottom:24px}
+.hero h1{font-size:clamp(2.4rem,5.5vw,4.2rem);font-weight:800;line-height:1.08;letter-spacing:-2px;max-width:820px;margin:0 auto 20px}
+.hero h1 em{font-style:italic;color:var(--accent2)}
+.hero p{font-size:1.05rem;color:var(--brown);max-width:520px;margin:0 auto 36px;line-height:1.65}
+.hero-facts{display:flex;gap:36px;justify-content:center;flex-wrap:wrap;margin-bottom:36px}
+.fact{text-align:center}
+.fact strong{display:block;font-size:1.8rem;font-weight:800;letter-spacing:-1px}
+.fact span{font-size:.75rem;color:var(--accent2);font-weight:600;text-transform:uppercase;letter-spacing:.5px}
+.btn-primary{background:var(--dark);color:#fff;padding:15px 36px;border-radius:100px;font-size:.95rem;font-weight:700;text-decoration:none;display:inline-block;margin-right:12px}
+.btn-outline{background:transparent;color:var(--dark);padding:13px 32px;border-radius:100px;font-size:.95rem;font-weight:600;text-decoration:none;border:2px solid var(--dark);display:inline-block}
+.license{margin-top:28px;display:inline-flex;align-items:center;gap:8px;background:rgba(45,80,22,0.1);border:1px solid rgba(45,80,22,0.25);padding:8px 18px;border-radius:100px;font-size:.78rem;color:#2D5016;font-weight:600}
+
+/* PARTNERS */
+.partners{padding:80px 5%;background:var(--dark)}
+.sec-label{font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:2px;color:var(--accent);margin-bottom:12px}
+.sec-title{font-size:clamp(1.6rem,3vw,2.2rem);font-weight:800;letter-spacing:-1px;color:#fff;margin-bottom:40px}
+.slider-wrap{position:relative;max-width:1000px;margin:0 auto;overflow:hidden;padding:0 56px}
+.slider-track{display:flex;transition:transform .4s ease;will-change:transform}
+.card{background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.09);border-radius:18px;padding:26px;flex:0 0 calc(33.333% - 14px);margin-right:20px}
+.card-photo{width:64px;height:64px;border-radius:50%;object-fit:cover;margin-bottom:14px;border:2px solid rgba(200,169,110,0.3)}
+.card-name{font-size:.95rem;font-weight:700;color:#fff;margin-bottom:2px}
+.card-loc{font-size:.72rem;color:var(--accent);font-weight:600;text-transform:uppercase;letter-spacing:.5px;margin-bottom:12px}
+.card-quote{font-size:.85rem;color:rgba(255,255,255,0.65);line-height:1.6;font-style:italic}
+.stars{color:var(--accent);font-size:.9rem;margin-bottom:10px}
+.slider-btn{position:absolute;top:50%;transform:translateY(-60%);width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.2);color:#fff;font-size:1.2rem;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:.2s;z-index:2}
+.slider-btn:hover{background:var(--accent);color:var(--dark);border-color:var(--accent)}
+.slider-btn.prev{left:0}.slider-btn.next{right:0}
+.slider-dots{display:flex;gap:8px;justify-content:center;margin-top:24px}
+.dot{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,0.2);cursor:pointer;transition:.2s}
+.dot.active{background:var(--accent);width:20px;border-radius:4px}
+
+/* FAQ */
+.faq{padding:80px 5%;background:#EDE5D4}
+.faq .sec-title{color:var(--dark)}
+.faq-layout{display:grid;grid-template-columns:240px 1fr;gap:40px;max-width:1000px;margin:0 auto}
+.faq-cat{display:flex;align-items:center;gap:9px;padding:11px 14px;border-radius:10px;cursor:pointer;font-size:.88rem;font-weight:500;color:var(--brown);margin-bottom:5px;transition:.15s}
+.faq-cat::before{content:'';width:7px;height:7px;border-radius:50%;background:var(--brown);opacity:.35;flex-shrink:0}
+.faq-cat.active{background:var(--dark);color:#fff;font-weight:700}
+.faq-cat.active::before{background:var(--accent);opacity:1}
+.faq-cat:hover:not(.active){background:rgba(0,0,0,0.05)}
+.faq-contact{background:rgba(200,169,110,0.18);border:1px solid rgba(200,169,110,0.3);border-radius:14px;padding:18px;margin-top:16px}
+.faq-contact h4{font-size:.88rem;font-weight:700;margin-bottom:4px}
+.faq-contact p{font-size:.78rem;color:var(--brown);margin-bottom:12px}
+.faq-contact a{display:block;text-align:center;background:var(--dark);color:#fff;padding:9px;border-radius:8px;font-size:.82rem;font-weight:700;text-decoration:none}
+.faq-panel{background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 4px 20px rgba(0,0,0,0.06)}
+.acc{border-bottom:1px solid rgba(0,0,0,0.07)}
+.acc:last-child{border-bottom:none}
+.acc-h{display:flex;align-items:center;justify-content:space-between;padding:18px 24px;cursor:pointer;gap:12px}
+.acc-h:hover{background:rgba(0,0,0,0.02)}
+.acc-q{font-size:.9rem;font-weight:700;color:var(--dark)}
+.acc-ch{width:26px;height:26px;border-radius:50%;background:var(--cream);display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:transform .25s,background .2s;font-size:.7rem;color:var(--brown)}
+.acc.open .acc-ch{transform:rotate(180deg);background:var(--dark);color:#fff}
+.acc-body{max-height:0;overflow:hidden;transition:max-height .3s ease}
+.acc-inner{padding:0 24px 18px;font-size:.85rem;color:var(--brown);line-height:1.65}
+.acc-inner strong{color:var(--dark)}
+
+/* COURSES */
+.courses{padding:80px 5%;background:var(--dark)}
+.courses .sec-title{color:#fff}
+.c-slider-wrap{position:relative;max-width:1000px;margin:0 auto;overflow:hidden}
+.c-track{display:flex;transition:transform .4s ease}
+.c-card{background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.08);border-radius:14px;padding:18px 20px;transition:.2s;flex:0 0 calc(33.333% - 14px);margin-right:20px}
+.c-card:hover{border-color:rgba(200,169,110,0.35);background:rgba(255,255,255,0.08)}
+.c-tag{display:inline-block;background:rgba(200,169,110,0.15);color:var(--accent);padding:2px 9px;border-radius:100px;font-size:.65rem;font-weight:700;text-transform:uppercase;letter-spacing:.5px;margin-bottom:8px}
+.c-name{font-size:.88rem;font-weight:700;color:#fff;margin-bottom:8px;line-height:1.3}
+.c-meta{font-size:.75rem;color:rgba(255,255,255,0.45);line-height:1.6}
+.c-price{font-size:1.1rem;font-weight:800;color:var(--accent);margin-top:10px}
+
+/* CTA */
+.cta{background:linear-gradient(135deg,#1C1208,#3D2B1F);text-align:center;padding:100px 5%}
+.cta h2{font-size:clamp(2rem,4.5vw,3.6rem);font-weight:800;color:#fff;letter-spacing:-2px;line-height:1.1;margin-bottom:18px;max-width:700px;margin-left:auto;margin-right:auto}
+.cta h2 em{font-style:italic;color:var(--accent)}
+.cta p{font-size:1rem;color:rgba(255,255,255,0.65);max-width:460px;margin:0 auto 36px;line-height:1.65}
+.perks{display:flex;gap:24px;justify-content:center;flex-wrap:wrap;margin-bottom:40px}
+.perk{font-size:.85rem;color:rgba(255,255,255,0.75);font-weight:500;display:flex;align-items:center;gap:8px}
+.perk::before{content:'✓';background:#4A7C28;color:#fff;width:20px;height:20px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:.68rem;flex-shrink:0}
+.cta-btns{display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
+.btn-gold{background:var(--accent);color:var(--dark);padding:16px 40px;border-radius:100px;font-size:1rem;font-weight:800;text-decoration:none;display:inline-block}
+.btn-ghost{background:transparent;color:#fff;padding:14px 36px;border-radius:100px;font-size:1rem;font-weight:600;text-decoration:none;border:2px solid rgba(255,255,255,0.25);display:inline-block}
+
+footer{background:var(--dark);padding:28px 5%;text-align:center;border-top:1px solid rgba(255,255,255,0.07)}
+footer p{font-size:.75rem;color:rgba(255,255,255,0.35)}
+footer a{color:rgba(255,255,255,0.5);text-decoration:none}
+
+@media(max-width:768px){
+  .cards,.c-grid{grid-template-columns:1fr}
+  .faq-layout{grid-template-columns:1fr}
+  .perks{flex-direction:column;align-items:center}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">(facult<em>é</em>t)</div>
+  <a href="#join" class="cta-nav">Become a Partner →</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div>
+    <div class="badge">🤝 Partner Recruiter Programme</div>
+    <h1>Send students to <em>Portugal.</em><br>We handle the rest.</h1>
+    <p>Licensed school in Lisbon & Porto. English-taught tech courses, student visa support, state certificate. Transparent partner conditions.</p>
+    <div class="hero-facts">
+      <div class="fact"><strong>92%</strong><span>Visa Approval</span></div>
+      <div class="fact"><strong>5.0 ★</strong><span>Google Rating</span></div>
+      <div class="fact"><strong>€2,750+</strong><span>Tuition from</span></div>
+      <div class="fact"><strong>3×/year</strong><span>Intakes</span></div>
+    </div>
+    <div>
+      <a href="#join" class="btn-primary">Become a Partner</a>
+      <a href="#faq" class="btn-outline">Read FAQ</a>
+    </div>
+    <div class="license">✓ DGERT License No. 5116/2025 — Portugal Ministry of Education</div>
+  </div>
+</section>
+
+<!-- PARTNERS -->
+<section class="partners">
+  <div style="max-width:1000px;margin:0 auto">
+    <div class="sec-label">What our partners say</div>
+    <div class="sec-title">Recruiters who work with us</div>
+  </div>
+  <div class="slider-wrap" id="pSlider">
+    <button class="slider-btn prev" onclick="slide('p',-1)">‹</button>
+    <div class="slider-track" id="pTrack">
+      <div class="card"><div class="stars">★★★★★</div><p class="card-quote">"Fast communication and a clear structure — Facultét's programmes are very popular among our applicants."</p><div style="display:flex;align-items:center;gap:10px;margin-top:16px"><img class="card-photo" src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=128&h=128&fit=crop&crop=face" alt=""><div><div class="card-name">Adigi P.</div><div class="card-loc">🇮🇳 India</div></div></div></div>
+      <div class="card"><div class="stars">★★★★★</div><p class="card-quote">"Finally, a school with truly responsive support and transparent fees. We appreciate your digital approach."</p><div style="display:flex;align-items:center;gap:10px;margin-top:16px"><img class="card-photo" src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=128&h=128&fit=crop&crop=face" alt=""><div><div class="card-name">James K.</div><div class="card-loc">🇺🇸 USA</div></div></div></div>
+      <div class="card"><div class="stars">★★★★★</div><p class="card-quote">"Our students choose Facultét because of its comfortable conditions and flexible study schedule."</p><div style="display:flex;align-items:center;gap:10px;margin-top:16px"><img class="card-photo" src="https://images.unsplash.com/photo-1580489944761-15a19d654956?w=128&h=128&fit=crop&crop=face" alt=""><div><div class="card-name">Gabriel S.</div><div class="card-loc">🇧🇷 Brazil</div></div></div></div>
+      <div class="card"><div class="stars">★★★★★</div><p class="card-quote">"Switched from another school. The visa approval rate is real — 9 out of 10 of my students got their visas. No surprises."</p><div style="display:flex;align-items:center;gap:10px;margin-top:16px"><img class="card-photo" src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=128&h=128&fit=crop&crop=face" alt=""><div><div class="card-name">Priya M.</div><div class="card-loc">🇮🇳 India</div></div></div></div>
+      <div class="card"><div class="stars">★★★★★</div><p class="card-quote">"The refund policy on visa denial was the key reason we started working with Facultét. Students trust us more now."</p><div style="display:flex;align-items:center;gap:10px;margin-top:16px"><img class="card-photo" src="https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?w=128&h=128&fit=crop&crop=face" alt=""><div><div class="card-name">Amara D.</div><div class="card-loc">🇳🇬 Nigeria</div></div></div></div>
+      <div class="card"><div class="stars">★★★★★</div><p class="card-quote">"Response time is incredible. Questions answered same day, enrollment docs ready in under a week. Very professional team."</p><div style="display:flex;align-items:center;gap:10px;margin-top:16px"><img class="card-photo" src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=128&h=128&fit=crop&crop=face" alt=""><div><div class="card-name">Carlos R.</div><div class="card-loc">🇲🇽 Mexico</div></div></div></div>
+    </div>
+    <button class="slider-btn next" onclick="slide('p',1)">›</button>
+    <div class="slider-dots" id="pDots"><div class="dot active"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div></div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq" id="faq">
+  <div style="max-width:1000px;margin:0 auto">
+    <div class="sec-label">Partner FAQ</div>
+    <div class="sec-title">Questions recruiters ask most</div>
+    <div class="faq-layout">
+      <div>
+        <div class="faq-cat active" onclick="switchCat(this,'visa')">Visa & Documents</div>
+        <div class="faq-cat" onclick="switchCat(this,'money')">Costs & Refunds</div>
+        <div class="faq-cat" onclick="switchCat(this,'study')">Study Conditions</div>
+        <div class="faq-cat" onclick="switchCat(this,'enroll')">Enrollment</div>
+        <div class="faq-contact">
+          <h4>Still have a question?</h4>
+          <p>We reply within a few hours.</p>
+          <a href="mailto:partners@facultet.school">Contact Us</a>
+        </div>
+      </div>
+      <div class="faq-panel">
+        <div class="acc open" data-cat="visa"><div class="acc-h" onclick="tog(this)"><div class="acc-q">What is the visa approval rate?</div><div class="acc-ch">▾</div></div><div class="acc-body" style="max-height:300px"><div class="acc-inner">Our approval rate is <strong>~92%</strong>. We provide the full document package: enrollment letter, schedule, DGERT license, support letter. We flag risky cases early so you can prepare students in advance.</div></div></div>
+        <div class="acc" data-cat="visa"><div class="acc-h" onclick="tog(this)"><div class="acc-q">Does Facultét have a state license?</div><div class="acc-ch">▾</div></div><div class="acc-body"><div class="acc-inner"><strong>DGERT License No. 5116/2025</strong>, issued 19.02.2025 by Portugal's Ministry of Education. Valid for student visa applications at consulates worldwide.</div></div></div>
+        <div class="acc" data-cat="visa"><div class="acc-h" onclick="tog(this)"><div class="acc-q">How does the student visa process work?</div><div class="acc-ch">▾</div></div><div class="acc-body"><div class="acc-inner">Students apply for a <strong>Type D Student Visa</strong> at the Portuguese consulate in their country. We provide all school-side documents and respond to consular queries. Average processing: <strong>2–8 weeks</strong>.</div></div></div>
+
+        <div class="acc" data-cat="money" style="display:none"><div class="acc-h" onclick="tog(this)"><div class="acc-q">How much do courses cost?</div><div class="acc-ch">▾</div></div><div class="acc-body" style="max-height:300px"><div class="acc-inner">Tuition: UX/UI Design <strong>€2,750</strong> · Digital Marketing <strong>€2,875</strong> · Project Management <strong>€2,915</strong> · Motion Design <strong>€2,950</strong> · Data Science <strong>€3,165</strong> · ML & AI <strong>€3,375</strong>. No hidden fees. Instalments available.</div></div></div>
+        <div class="acc" data-cat="money" style="display:none"><div class="acc-h" onclick="tog(this)"><div class="acc-q">What if a student's visa is denied?</div><div class="acc-ch">▾</div></div><div class="acc-body"><div class="acc-inner"><strong>Full refund of tuition paid</strong> upon official refusal documentation. Processed within 30 business days. We can also support a second application with stronger docs.</div></div></div>
+
+        <div class="acc" data-cat="study" style="display:none"><div class="acc-h" onclick="tog(this)"><div class="acc-q">What are the study conditions?</div><div class="acc-ch">▾</div></div><div class="acc-body" style="max-height:300px"><div class="acc-inner"><strong>60% online / 40% on campus</strong>, in English, small groups, senior practitioners. Campuses in central Lisbon and Porto. 3 intakes per year: February, May, September. Graduates receive an <strong>official EU-recognised state qualification</strong>.</div></div></div>
+
+        <div class="acc" data-cat="enroll" style="display:none"><div class="acc-h" onclick="tog(this)"><div class="acc-q">What is the enrollment process?</div><div class="acc-ch">▾</div></div><div class="acc-body" style="max-height:300px"><div class="acc-inner">1) Online application · 2) English interview (15–20 min) · 3) Acceptance letter · 4) Contract + first payment · 5) Enrollment confirmation for visa. Full process: <strong>3–7 business days</strong>.</div></div></div>
+        <div class="acc" data-cat="enroll" style="display:none"><div class="acc-h" onclick="tog(this)"><div class="acc-q">What are the admission requirements?</div><div class="acc-ch">▾</div></div><div class="acc-body"><div class="acc-inner">Completed secondary education + English <strong>B1+</strong>. No IELTS needed — we assess in the interview. No prior work experience required.</div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COURSES -->
+<section class="courses" id="courses">
+  <div style="max-width:1000px;margin:0 auto">
+    <div class="sec-label">Our programmes</div>
+    <div class="sec-title">6 courses · 3 intakes/year · Lisbon & Porto</div>
+  </div>
+  <div class="c-slider-wrap" id="cSlider">
+    <button class="slider-btn prev" onclick="slide('c',-1)">‹</button>
+    <div class="c-track" id="cTrack">
+      <div class="c-card"><div class="c-tag">Marketing</div><div class="c-name">Digital Marketing</div><div class="c-meta">13 mo · Feb · May · Sep</div><div class="c-price">€2,875</div></div>
+      <div class="c-card"><div class="c-tag">Data</div><div class="c-name">Data Science for Marketing</div><div class="c-meta">11 mo · Feb · May · Sep</div><div class="c-price">€3,165</div></div>
+      <div class="c-card"><div class="c-tag">AI</div><div class="c-name">Machine Learning & AI</div><div class="c-meta">15 mo · Feb · May · Sep</div><div class="c-price">€3,375</div></div>
+      <div class="c-card"><div class="c-tag">Design</div><div class="c-name">Graphic Design: UX/UI</div><div class="c-meta">11 mo · Feb · May · Sep</div><div class="c-price">€2,750</div></div>
+      <div class="c-card"><div class="c-tag">Design</div><div class="c-name">Graphic Design: Motion</div><div class="c-meta">13 mo · Feb · May · Sep</div><div class="c-price">€2,950</div></div>
+      <div class="c-card"><div class="c-tag">Management</div><div class="c-name">Project Management</div><div class="c-meta">13 mo · Feb · May · Sep · Lisbon only</div><div class="c-price">€2,915</div></div>
+    </div>
+    <button class="slider-btn next" onclick="slide('c',1)">›</button>
+    <div class="slider-dots" id="cDots"><div class="dot active"></div><div class="dot"></div></div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta" id="join">
+  <div class="sec-label" style="color:var(--accent)">Are you ready?</div>
+  <h2>You're exactly the kind<br>of recruiter we want <em>to work with.</em></h2>
+  <p>If you care about your students' future and want a reliable school partner in Portugal — let's go.</p>
+  <div class="perks">
+    <div class="perk">Free to join</div>
+    <div class="perk">Commission per enrolled student</div>
+    <div class="perk">92% visa approval</div>
+    <div class="perk">Full refund on visa denial</div>
+    <div class="perk">State licensed school</div>
+  </div>
+  <div class="cta-btns">
+    <a href="mailto:partners@facultet.school" class="btn-gold">Write to us → partners@facultet.school</a>
+    <a href="https://partners.facultet.school/" target="_blank" class="btn-ghost">Partner Portal →</a>
+  </div>
+</section>
+
+<footer>
+  <p>© 2025 Facultét · DGERT License 5116/2025 · <a href="https://www.facultet.school">facultet.school</a> · <a href="https://www.facultet.school/privacy-policy">Privacy Policy</a></p>
+</footer>
+
+<script>
+// Sliders
+const sliders = {
+  p: {track: 'pTrack', dots: 'pDots', cur: 0, perPage: 3, total: 6},
+  c: {track: 'cTrack', dots: 'cDots', cur: 0, perPage: 3, total: 6}
+};
+
+function slide(id, dir) {
+  const s = sliders[id];
+  const maxSlide = s.total - s.perPage;
+  s.cur = Math.max(0, Math.min(s.cur + dir, maxSlide));
+  const track = document.getElementById(s.track);
+  const cardW = track.children[0].offsetWidth + 20;
+  track.style.transform = `translateX(-${s.cur * cardW}px)`;
+  // dots
+  const dots = document.getElementById(s.dots).children;
+  const activeDot = Math.round(s.cur / s.perPage);
+  for (let d of dots) d.classList.remove('active');
+  if (dots[activeDot]) dots[activeDot].classList.add('active');
+}
+
+// Touch swipe
+['pTrack','cTrack'].forEach(id => {
+  const el = document.getElementById(id);
+  const sid = id === 'pTrack' ? 'p' : 'c';
+  let startX = 0;
+  el.addEventListener('touchstart', e => startX = e.touches[0].clientX, {passive:true});
+  el.addEventListener('touchend', e => {
+    const dx = startX - e.changedTouches[0].clientX;
+    if (Math.abs(dx) > 40) slide(sid, dx > 0 ? 1 : -1);
+  });
+});
+
+// FAQ accordion
+function tog(h){
+  const a=h.parentElement,b=a.querySelector('.acc-body'),open=a.classList.contains('open');
+  document.querySelectorAll(`.acc[data-cat="${a.dataset.cat}"]`).forEach(x=>{x.classList.remove('open');x.querySelector('.acc-body').style.maxHeight='0'});
+  if(!open){a.classList.add('open');b.style.maxHeight=b.scrollHeight+'px'}
+}
+function switchCat(el,cat){
+  document.querySelectorAll('.faq-cat').forEach(c=>c.classList.remove('active'));
+  el.classList.add('active');
+  document.querySelectorAll('.acc').forEach(a=>{
+    a.style.display=a.dataset.cat===cat?'':'none';
+    a.classList.remove('open');
+    a.querySelector('.acc-body').style.maxHeight='0';
+  });
+  const f=document.querySelector(`.acc[data-cat="${cat}"]`);
+  if(f){f.classList.add('open');f.querySelector('.acc-body').style.maxHeight='300px'}
+}
+</script>
+</body>
+</html>
